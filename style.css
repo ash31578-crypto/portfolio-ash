@@ -104,6 +104,27 @@ figure{display:grid;gap:0;justify-items:center}
 .card{height:var(--h);position:relative;background:#f7faf7;overflow:hidden;color:#20302c}
 .card.h{aspect-ratio:16/9}.card.v{height:calc(var(--h)*1.55);aspect-ratio:9/16}
 .card .s{position:absolute;inset:0;display:none;place-items:center;text-align:center;font-family:"Cormorant Garamond",serif;font-size:clamp(16px,2.2vw,22px)}
+/* --- Correction affichage images --- */
+.card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    z-index: 1;
+}
+
+#trio[data-step="2"] img {
+    opacity: 1;
+}
+
+/* Si vous voulez cacher le texte "Animation" à l'étape 2 pour voir l'image mieux */
+#trio[data-step="2"] .s2 {
+    display: none;
+}
+
 #trio[data-step="0"] .s0,#trio[data-step="1"] .s1,#trio[data-step="2"] .s2{display:grid;animation:fade .5s both}
 #trio[data-step="0"] .s0{background:repeating-linear-gradient(0deg,#0000 0 22px,#20302c14 22px 23px),#fff}
 #trio[data-step="1"] .s1{background:#cfe0d6}
