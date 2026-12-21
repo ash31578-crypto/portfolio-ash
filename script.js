@@ -118,7 +118,7 @@ const pAng = e => { const r = cdw.getBoundingClientRect(); return Math.atan2(e.c
 function track(i) {
   document.querySelectorAll("#s2 .proj").forEach(p => p.classList.toggle("on", p.id === "p" + (i + 1) || p.id === "t" + (i + 1)));
   $("#idle").style.display = "none"; $("#cd").classList.add("playing");
-  $("#c2").innerHTML = '<b class="serif">' + PISTES[i] + "</b>Le disque tourne : la piste en haut est lancée."; noise(.35, .18, 5000);
+  $("#c2").innerHTML = '<b class="serif">' + PISTES[i] + "</b>Le disque tourne : la piste de droite est lancée."; noise(.35, .18, 5000);
   document.querySelectorAll("#s2 .vslot").forEach(initSlot); duck(false);   // change de piste = on repart d’un lecteur neuf
 }
 cdw.addEventListener("pointerdown", e => { drag = true; moved = false; a0 = ang; st0 = pAng(e); cdw.style.transition = "none"; cdw.setPointerCapture(e.pointerId) });
@@ -135,7 +135,7 @@ function lacher() {
 cdw.addEventListener("pointerup", lacher); cdw.addEventListener("pointercancel", lacher);
 cdw.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); a0 = ang; moved = false; drag = true; lacher() } });
 
-/* ---------- Salle II : le curseur (storyboard → print → digital) ---------- */
+/* ---------- Salle II : le curseur (affiche → animation) ---------- */
 $("#tl").oninput = e => {
   $("#trio").dataset.step = e.target.value;
   document.querySelectorAll("#trio .vslot").forEach(initSlot); duck(false);   // coupe les vidéos en changeant d’étape

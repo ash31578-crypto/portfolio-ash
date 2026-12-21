@@ -65,8 +65,8 @@
       <div class="proj" id="p2"><div class="vslot h169" data-v="p2"></div></div>
       <div class="idle" id="idle">En attente d’une piste…</div>
      </div>
-     <div class="proj" id="t1"><div class="chips"><span>After Effects</span><span>Illustrator</span></div><div class="sb"><div>Storyboard 1</div><div>Storyboard 2</div><div>Storyboard 3</div></div></div>
-     <div class="proj" id="t2"><div class="chips"><span>After Effects</span><span>Illustrator</span></div><div class="sb"><div>Storyboard 1</div><div>Storyboard 2</div><div>Storyboard 3</div></div></div>
+     <div class="proj" id="t1"><div class="chips"><span>After Effects</span><span>Illustrator</span></div></div>
+     <div class="proj" id="t2"><div class="chips"><span>After Effects</span><span>Illustrator</span></div></div>
     </figure>
    </div>
   </div>
@@ -83,36 +83,33 @@
   <div class="main">
    <p class="walltext"><small>Salle II · Mon univers : Genshin, calme et lumière douce</small>Une affiche qui s’éveille</p>
    <p class="sm c">Trois tableaux, un même chemin : du print au digital. Déplacez le curseur pour voir les étapes de création.</p>
-   <!-- Chaque tableau a 3 couches : s0 storyboard · s1 affiche (image) · s2 animation (vidéo) -->
+   <!-- Chaque tableau a 2 couches : print = l’affiche (image) · anim = l’animation (vidéo) -->
    <div class="trio" id="trio" data-step="0">
     <figure>
      <div class="art"><div class="card h">
-      <div class="s s0">Storyboard<br>projet 1</div>
-      <div class="s s1"><img src="img/biswave.PNG" alt="Biswave" onerror="this.parentNode.classList.add('missing');this.remove()"></div>
-      <div class="s s2"><div class="vslot" data-v="s2a"></div></div>
+      <div class="s print"><img src="img/biswave.PNG" alt="Biswave" onerror="this.parentNode.classList.add('missing');this.remove()"></div>
+      <div class="s anim"><div class="vslot" data-v="s2a"></div></div>
      </div></div>
      <figcaption class="cartel"><b class="serif">Projet 1</b>Illustrator · After Effects</figcaption>
     </figure>
     <figure>
      <div class="art"><div class="card h">
-      <div class="s s0">Storyboard<br>projet 2</div>
-      <div class="s s1"><img src="img/wilson.png" alt="Wilson" onerror="this.parentNode.classList.add('missing');this.remove()"></div>
-      <div class="s s2"><div class="vslot" data-v="s2b"></div></div>
+      <div class="s print"><img src="img/wilson.png" alt="Wilson" onerror="this.parentNode.classList.add('missing');this.remove()"></div>
+      <div class="s anim"><div class="vslot" data-v="s2b"></div></div>
      </div></div>
      <figcaption class="cartel"><b class="serif">Projet 2</b>Illustrator · After Effects</figcaption>
     </figure>
     <figure>
      <div class="art"><div class="card v">
-      <div class="s s0">Storyboard<br>projet 3</div>
-      <div class="s s1"><img src="img/afficheA3.jpg" alt="Affiche" onerror="this.parentNode.classList.add('missing');this.remove()"></div>
-      <div class="s s2"><div class="vslot" data-v="s2c"></div></div>
+      <div class="s print"><img src="img/afficheA3.jpg" alt="Affiche" onerror="this.parentNode.classList.add('missing');this.remove()"></div>
+      <div class="s anim"><div class="vslot" data-v="s2c"></div></div>
      </div></div>
      <figcaption class="cartel"><b class="serif">Projet 3</b>Photoshop · After Effects</figcaption>
     </figure>
    </div>
    <div class="slider">
-    <div class="steps"><span>1 · Storyboard</span><span>2 · Affiche (print)</span><span>3 · Animation (digital)</span></div>
-    <input type="range" id="tl" min="0" max="2" step="1" value="0" aria-label="Étape de création, du print au digital">
+    <div class="steps"><span>1 · Affiche (print)</span><span>2 · Animation (digital)</span></div>
+    <input type="range" id="tl" min="0" max="1" step="1" value="0" aria-label="Du print au digital : affiche ou animation">
    </div>
   </div>
   <button class="arrow next" data-go="1"><span>Salle III</span></button>
@@ -147,7 +144,6 @@
    <h3 class="serif" id="mtitre"></h3>
    <div class="vslot h169" id="mvid" data-v=""></div>
    <dl><dt>Le brief</dt><dd id="mbrief"></dd><dt>Mon rôle</dt><dd id="mrole"></dd><dt>Outils</dt><dd id="moutils"></dd><dt>Format</dt><dd id="mduree"></dd></dl>
-   <div class="sb"><div>Storyboard 1</div><div>Storyboard 2</div><div>Storyboard 3</div></div>
   </div>
  </div>
 </section>

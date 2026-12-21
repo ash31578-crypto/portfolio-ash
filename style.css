@@ -1,6 +1,6 @@
 /* =====================================================================
    LE MUSÉE — FEUILLE DE STYLE
-   1. Personnalisation des salles      7. Salle II  (affiches → animations)
+   1. Personnalisation des salles      7. Salle II  (affiche → animation)
    2. Base                             8. Salle III (publicité)
    3. Structure d’une salle            9. Sortie    (moodboard + carte qui tombe)
    4. Composants communs              10. Carte de visite
@@ -77,8 +77,6 @@ figure{display:grid;gap:0;justify-items:center}
 .walltext small{display:block;font-family:Syne,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.75;margin-bottom:8px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .chips span{border:1px solid currentColor;border-radius:99px;padding:3px 12px;font-size:12px}
-.sb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.sb div{aspect-ratio:16/10;border:1px dashed currentColor;display:grid;place-items:center;text-align:center;font-size:11px;opacity:.7}
 
 /* Lecteurs vidéo (YouTube) : un bouton ▶ qui devient un iframe au clic */
 .vslot{position:relative;width:100%;min-height:120px;background:#0007;border-radius:4px;overflow:hidden;display:grid;place-items:center;color:#fff}
@@ -107,18 +105,19 @@ figure{display:grid;gap:0;justify-items:center}
 .torn .a{transform:translateX(-14px) rotate(-2deg)}
 
 /* ---------- 6. SALLE I : le disque mural ---------- */
-.sl{display:grid;justify-items:center;gap:18px}
-.cov{position:relative;width:min(210px,56vw);aspect-ratio:1;background:conic-gradient(from 40deg,#c9ff4d,#17b26a,#0b3d1d,#c9ff4d);display:grid;place-items:center;overflow:hidden;padding:0}
+/* Le disque est à moitié glissé dans la pochette : la pochette passe devant, le disque dépasse à droite */
+.sl{--cover:min(210px,36vw);--disc:calc(var(--cover)*.92);display:flex;align-items:center}
+.cov{position:relative;z-index:2;width:var(--cover);aspect-ratio:1;background:conic-gradient(from 40deg,#c9ff4d,#17b26a,#0b3d1d,#c9ff4d);display:grid;place-items:center;overflow:hidden;padding:0}
 .cov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cdw{width:min(260px,60vw);aspect-ratio:1;border-radius:50%;cursor:grab;touch-action:none;transition:transform .8s cubic-bezier(.3,.7,.2,1);filter:drop-shadow(0 16px 24px #0006)}
+.cdw{position:relative;z-index:1;flex:none;width:var(--disc);margin-left:calc(var(--disc)/-2);aspect-ratio:1;border-radius:50%;cursor:grab;touch-action:none;transition:transform .8s cubic-bezier(.3,.7,.2,1);filter:drop-shadow(0 16px 24px #0006)}
 .cdw:active{cursor:grabbing}
 .cd{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#9caf88}
 .cd::before{content:"";position:absolute;inset:0;background:conic-gradient(from 0deg,#9caf88,#cfdcc0,#86a06f,#dce8cf,#9caf88,#b7c9a5,#9caf88);animation:spin 9s linear infinite paused}
 .cd.playing::before{animation-play-state:running;animation-duration:2.2s}
 .cd::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#1e2a18 0 5%,#e9efe2 5% 13%,transparent 13%),radial-gradient(circle at 30% 25%,#fff8,transparent 35%);box-shadow:inset 0 0 0 10px #ffffff22}
 .cd b{position:absolute;z-index:2;left:50%;width:36px;height:36px;margin-left:-18px;border-radius:50%;background:#1e2a18;color:#dce8cf;display:grid;place-items:center;font-size:15px}
-.cd .s1{top:7%}
-.cd .s2{bottom:7%}
+.cd .s1{left:auto;right:8%;top:50%;margin:-18px 0 0}   /* piste 1 : côté visible (à droite) au départ */
+.cd .s2{left:8%;top:50%;margin:-18px 0 0}
 @keyframes spin{to{transform:rotate(360deg)}}
 .screenfig{width:min(440px,100%)}
 .screen{width:100%;position:relative;min-height:160px;display:grid}
@@ -126,21 +125,20 @@ figure{display:grid;gap:0;justify-items:center}
 .proj{display:none}
 .proj.on{display:block;animation:fade .6s both}
 
-/* ---------- 7. SALLE II : storyboard → affiche → animation ----------
-   Chaque tableau (.card) a 3 couches superposées : .s0 storyboard · .s1 affiche (image) · .s2 animation (vidéo).
-   Le curseur change data-step (0, 1, 2) et n’affiche qu’une couche à la fois. */
+/* ---------- 7. SALLE II : affiche → animation ----------
+   Chaque tableau (.card) a 2 couches superposées : .print = l’affiche (image) · .anim = l’animation (vidéo).
+   Le curseur change data-step (0 ou 1) et n’affiche qu’une couche à la fois. */
 .trio{--h:min(30vh,240px);display:flex;gap:26px;justify-content:center;align-items:flex-end;flex-wrap:wrap}
 .card{position:relative;height:var(--h);overflow:hidden;background:#f7faf7;color:#20302c}
 .card.h{aspect-ratio:16/9}
 .card.v{height:calc(var(--h)*1.55);aspect-ratio:9/16}
 .card .s{position:absolute;inset:0;display:none;place-items:center;text-align:center;font-family:"Cormorant Garamond",serif;font-size:clamp(16px,2.2vw,22px)}
-#trio[data-step="0"] .s0,#trio[data-step="1"] .s1,#trio[data-step="2"] .s2{display:grid;animation:fade .5s both}
-.card .s0{background:repeating-linear-gradient(0deg,#0000 0 22px,#20302c14 22px 23px),#fff}
-.card .s1{background:#cfe0d6}
-.card .s2{background:#0b0f0d}
-.card .s1 img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.card.v .s1 img{object-fit:cover}
-.card .s1.missing::before{content:"Image introuvable";font-size:14px;opacity:.6}
+#trio[data-step="0"] .print,#trio[data-step="1"] .anim{display:grid;animation:fade .5s both}
+.card .print{background:#cfe0d6}
+.card .anim{background:#0b0f0d}
+.card .print img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.card.v .print img{object-fit:cover}
+.card .print.missing::before{content:"Image introuvable";font-size:14px;opacity:.6}
 .card .vslot{height:100%;min-height:0;border-radius:0}
 .slider{display:grid;gap:8px;width:min(520px,100%)}
 .slider input{width:100%;accent-color:var(--acc)}
