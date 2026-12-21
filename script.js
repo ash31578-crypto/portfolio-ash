@@ -3,11 +3,11 @@
    ===================================================================== */
 // 1) Vidéos YouTube : colle l’identifiant (la fin du lien youtube.com/watch?v=IDENTIFIANT ; pour un Short : youtube.com/shorts/IDENTIFIANT)
 const VIDEOS = {
-  p1: "PivFmRUWXqk", p2: "",                 // Salle I : piste 1 et piste 2
-  s3a: "", s3b: "", s3c: "",      // Salle II : les 3 animations
+  p1: "PivFmRUWXqk", p2: "sex20kvO6vM",                 // Salle I : piste 1 et piste 2
+  s3a: "B9Zr2cytB0E", s3b: "L9SM21CJTpg", s3c: "",      // Salle II : les 3 animations
   s4: "",                         // Salle III : photomontage complet
   bg5: "",                        // Salle IV : vidéo muette derrière l’écran
-  v5a: "", v5b: ""                // Salle IV : les deux cartes
+  v5a: "edG70e7hdD4", v5b: ""                // Salle IV : les deux cartes
 };
 // 2) Titres des deux pistes du disque (salle I)
 const PISTES = ["Piste 1 — Titre du projet 1", "Piste 2 — Titre du projet 2"];
