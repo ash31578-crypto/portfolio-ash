@@ -161,62 +161,6 @@ figure{display:grid;gap:0;justify-items:center}
 @media(max-width:700px){.trio{--h:150px}}
 
 
-/* --- Salle II : Styles pour les vidéos --- */
-
-/* 1. Le conteneur de la vidéo est caché par défaut */
-.vslot {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    display: none;
-    z-index: 2; /* Au-dessus de l'image */
-}
-
-/* 2. À l'étape 2, on affiche le bouton "Lire" */
-#trio[data-step="2"] .vslot {
-    display: flex;
-    place-items: center;
-    justify-content: center;
-    background: #000; /* Fond noir pour le lecteur */
-}
-
-/* 3. Style du bouton "Lire" */
-.vslot button.play {
-    background: transparent;
-    border: 2px solid #f7faf7;
-    color: #f7faf7;
-    padding: 12px 24px;
-    border-radius: 30px;
-    cursor: pointer;
-    font-family: "Cormorant Garamond", serif;
-    font-size: 1.1rem;
-    transition: all 0.3s ease;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
-}
-
-.vslot button.play:hover {
-    background: #f7faf7;
-    color: #20302c;
-}
-
-/* 4. L'iframe YouTube remplit la carte une fois lancée */
-.vslot iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
-    border-radius: 4px;
-}
-
-/* 5. On cache le texte "Animation" à l'étape 2 pour voir la vidéo */
-#trio[data-step="2"] .s2 {
-    display: none;
-}
-
-
 /* ---------- Salle III : les éléments quittent la page ---------- */
 .photo{position:relative;aspect-ratio:16/9;width:min(560px,100%);cursor:crosshair}
 .pic{position:absolute;inset:0;overflow:hidden;background:linear-gradient(#0a1c4d,#13367a 60%,#050d24);border:7px solid #14110e}

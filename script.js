@@ -126,19 +126,36 @@ cdw.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") {
 /* ---------- Salle II : le curseur (print → digital) ---------- */
 $("#tl").oninput = e => { $("#trio").dataset.step = e.target.value; note(330 + e.target.value * 110, .5) };
 
+
 /* ---------- Salle III : les éléments quittent la page ---------- */
-const ph = $("#photo"); let first = true;
-function unlock() { // l’animation reste débloquée, les éléments bleus restent dans le décor
-  ph.classList.add("hot");
-  if (first) { first = false; noise(.8, .22, 3500); note(440, 1.2); const id = VIDEOS.s4;
-    if (id) $(".pic").insertAdjacentHTML("beforeend", '<iframe class="pv" src="' + ytSrc(id, true) + '" allow="autoplay" title="Animation"></iframe>') }
+const ph = $("#photo"); 
+let first = true;
+
+// Vérification de sécurité
+if (ph) {
+    function unlock() { 
+        ph.classList.add("hot");
+        if (first) { 
+            first = false; 
+            noise(.8, .22, 3500); 
+            note(440, 1.2); 
+            const id = VIDEOS.s4;
+            if (id) $(".pic").insertAdjacentHTML("beforeend", '<iframe class="pv" src="' + ytSrc(id, true) + '" allow="autoplay" title="Animation"></iframe>') 
+        }
+    }
+    
+    ph.addEventListener("pointerenter", unlock); 
+    ph.addEventListener("focus", unlock);
+    
+    ph.addEventListener("pointermove", e => {
+        const r = ph.getBoundingClientRect();
+        ph.style.setProperty("--px", ((e.clientX - r.left) / r.width - .5) * 60 + "px");
+        ph.style.setProperty("--py", ((e.clientY - r.top) / r.height - .5) * 60 + "px");
+    });
+} else {
+    console.warn("L'élément #photo n'a pas été trouvé dans le HTML.");
 }
-ph.addEventListener("pointerenter", unlock); ph.addEventListener("focus", unlock);
-ph.addEventListener("pointermove", e => {
-  const r = ph.getBoundingClientRect();
-  ph.style.setProperty("--px", ((e.clientX - r.left) / r.width - .5) * 60 + "px");
-  ph.style.setProperty("--py", ((e.clientY - r.top) / r.height - .5) * 60 + "px");
-});
+
 
 /* ---------- Salle IV : écran, deux cartes, fenêtre ---------- */
 const st = $("#stage5");
