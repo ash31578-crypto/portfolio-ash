@@ -116,12 +116,12 @@ figure{display:grid;gap:0;justify-items:center}
     z-index: 1;
 }
 
-#trio[data-step="2"] img {
+#trio[data-step="1"] img {
     opacity: 1;
 }
 
 /* Si vous voulez cacher le texte "Animation" à l'étape 2 pour voir l'image mieux */
-#trio[data-step="2"] .s2 {
+#trio[data-step="1"] .s2 {
     display: none;
 }
 
