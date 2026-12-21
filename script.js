@@ -8,7 +8,7 @@ const VIDEOS = {
   v5a: "edG70e7hdD4", v5b: "UA_vQTFw4f0"                // Salle IV : les deux cartes
 };
 // 2) Titres des deux pistes du disque (salle I)
-const PISTES = ["Piste 1 — Titre du projet 1", "Piste 2 — Titre du projet 2"];
+const PISTES = ["Fashion — Cortis", "Red Red — Cortis"];
 // 3) Musique d’ambiance par lieu [hall, salle I, II, III, IV, sortie] : false = silence
 const AMBIANCE = [true, false, true, true, false, true];
 // 4) Tes fichiers audio ("" = ambiance synthétique douce), ex. "audio/salle2.mp3"
