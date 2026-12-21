@@ -4,7 +4,7 @@
 // 1) Vidéos YouTube : colle l’identifiant (la fin du lien youtube.com/watch?v=IDENTIFIANT ; pour un Short : youtube.com/shorts/IDENTIFIANT)
 const VIDEOS = {
   p1: "PivFmRUWXqk", p2: "sex20kvO6vM",                 // Salle I : piste 1 et piste 2
-  s3a: "B9Zr2cytB0E", s3b: "L9SM21CJTpg", s3c: "RTZb-qnfREg",      // Salle II : les 3 animations
+  s2a: "B9Zr2cytB0E", s3b: "L9SM21CJTpg", s3c: "RTZb-qnfREg",      // Salle II : les 3 animations
   v5a: "edG70e7hdD4", v5b: "UA_vQTFw4f0"                // Salle IV : les deux cartes
 };
 // 2) Titres des deux pistes du disque (salle I)
@@ -126,35 +126,19 @@ cdw.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") {
 /* ---------- Salle II : le curseur (print → digital) ---------- */
 $("#tl").oninput = e => { $("#trio").dataset.step = e.target.value; note(330 + e.target.value * 110, .5) };
 
-
 /* ---------- Salle III : les éléments quittent la page ---------- */
-const ph = $("#photo"); 
-let first = true;
-
-// Vérification de sécurité
-if (ph) {
-    function unlock() { 
-        ph.classList.add("hot");
-        if (first) { 
-            first = false; 
-            noise(.8, .22, 3500); 
-            note(440, 1.2); 
-            const id = VIDEOS.s4;
-            if (id) $(".pic").insertAdjacentHTML("beforeend", '<iframe class="pv" src="' + ytSrc(id, true) + '" allow="autoplay" title="Animation"></iframe>') 
-        }
-    }
-    
-    ph.addEventListener("pointerenter", unlock); 
-    ph.addEventListener("focus", unlock);
-    
-    ph.addEventListener("pointermove", e => {
-        const r = ph.getBoundingClientRect();
-        ph.style.setProperty("--px", ((e.clientX - r.left) / r.width - .5) * 60 + "px");
-        ph.style.setProperty("--py", ((e.clientY - r.top) / r.height - .5) * 60 + "px");
-    });
-} else {
-    console.warn("L'élément #photo n'a pas été trouvé dans le HTML.");
+const ph = $("#photo"); let first = true;
+function unlock() { // l’animation reste débloquée, les éléments bleus restent dans le décor
+  ph.classList.add("hot");
+  if (first) { first = false; noise(.8, .22, 3500); note(440, 1.2); const id = VIDEOS.s4;
+    if (id) $(".pic").insertAdjacentHTML("beforeend", '<iframe class="pv" src="' + ytSrc(id, true) + '" allow="autoplay" title="Animation"></iframe>') }
 }
+ph.addEventListener("pointerenter", unlock); ph.addEventListener("focus", unlock);
+ph.addEventListener("pointermove", e => {
+  const r = ph.getBoundingClientRect();
+  ph.style.setProperty("--px", ((e.clientX - r.left) / r.width - .5) * 60 + "px");
+  ph.style.setProperty("--py", ((e.clientY - r.top) / r.height - .5) * 60 + "px");
+});
 
 
 /* ---------- Salle IV : écran, deux cartes, fenêtre ---------- */
