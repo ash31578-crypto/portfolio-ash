@@ -121,7 +121,7 @@ figure{display:grid;gap:0;justify-items:center}
 }
 
 /* Si vous voulez cacher le texte "Animation" à l'étape 2 pour voir l'image mieux */
-#trio[data-step="1"] .s2 {
+#trio[data-step="1"] .s1 {
     display: none;
 }
 
