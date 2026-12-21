@@ -1,28 +1,30 @@
 /* =====================================================================
    PERSONNALISATION
    ===================================================================== */
-// 1) Vidéos YouTube : colle l’identifiant (la fin du lien youtube.com/watch?v=IDENTIFIANT ; pour un Short : youtube.com/shorts/IDENTIFIANT)
+// 1) Vidéos YouTube : l’identifiant = la fin du lien (youtube.com/watch?v=IDENTIFIANT ou youtube.com/shorts/IDENTIFIANT)
 const VIDEOS = {
-  p1: "PivFmRUWXqk", p2: "sex20kvO6vM",                 // Salle I : piste 1 et piste 2
-  s2a: "B9Zr2cytB0E", s3b: "L9SM21CJTpg", s3c: "RTZb-qnfREg",      // Salle II : les 3 animations
-  v5a: "edG70e7hdD4", v5b: "UA_vQTFw4f0"                // Salle IV : les deux cartes
+  p1: "PivFmRUWXqk", p2: "sex20kvO6vM",                  // Salle I : piste 1 et piste 2 du disque
+  s2a: "B9Zr2cytB0E", s2b: "L9SM21CJTpg", s2c: "RTZb-qnfREg", // Salle II : les 3 animations
+  bg5: "",                                                // Salle III : vidéo muette derrière l’écran (facultatif)
+  v5a: "edG70e7hdD4", v5b: "UA_vQTFw4f0"                  // Salle III : les deux cartes
 };
 // 2) Titres des deux pistes du disque (salle I)
 const PISTES = ["Fashion — Cortis", "Red Red — Cortis"];
-// 3) Musique d’ambiance par lieu [hall, salle I, II, III, IV, sortie] : false = silence
-const AMBIANCE = [true, false, true, true, false, true];
+// 3) Musique d’ambiance par lieu [hall, salle I, salle II, salle III, sortie] : false = silence
+const AMBIANCE = [true, false, true, false, true];
 // 4) Tes fichiers audio ("" = ambiance synthétique douce), ex. "audio/salle2.mp3"
-const MUSIQUES = ["", "", "", "", "", ""];
+const MUSIQUES = ["", "", "", "", ""];
 /* ===================================================================== */
 
 const $ = s => document.querySelector(s);
-const scenes = [...document.querySelectorAll(".scene")];
-const ROMAINS = ["", "I", "II", "III", "IV", ""];
-const TITRES = ["", "Motion musical", "Affiche animée", "Photomontage", "Publicité", ""];
+const scenes = [...document.querySelectorAll(".scene")];   // hall, I, II, III, sortie
+const LAST = scenes.length - 1;                            // la sortie
+const ROMAINS = ["", "I", "II", "III", ""];
+const TITRES = ["", "Motion musical", "Affiche animée", "Publicité", ""];
 let cur = 0, busy = false, muted = false, torn = false, ac = null, amb = null, audio = null;
 
 /* ---------- Son ---------- */
-const ACCORDS = [[196, 247, 294], [220, 277, 330], [261, 330, 392], [174, 220, 261], [233, 294, 349], [196, 247, 294]];
+const ACCORDS = [[196, 247, 294], [220, 277, 330], [261, 330, 392], [233, 294, 349], [196, 247, 294]];
 function ctx() { if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)() } catch (e) {} } if (ac && ac.state === "suspended") ac.resume(); return ac }
 function noise(d, g, f) {
   const c = ctx(); if (!c || muted) return;
@@ -61,30 +63,39 @@ function startAmbience(i) {
 }
 function setVolume(on) { if (amb && ac) amb.g.gain.value = on ? .05 : 0; if (audio) audio.volume = on ? .5 : 0 }
 $("#mute").onclick = e => { muted = !muted; e.target.textContent = "Son : " + (muted ? "coupé" : "activé"); e.target.setAttribute("aria-pressed", muted); setVolume(!muted); if (!muted) ctx() };
-const duck = on => setVolume(!on && !muted);
+const duck = on => setVolume(!on && !muted);   // duck(true) : baisse l’ambiance pendant une vidéo
 
 /* ---------- Vidéos YouTube (chargées au clic) ---------- */
 function ytSrc(id, bg) {
-  return "https://www.youtube-nocookie.com/embed/" + id + "?rel=0&modestbranding=1" + (bg ? "&autoplay=1&mute=1&controls=0&loop=1&playlist=" + id : "&autoplay=1");
+  return "https://www.youtube-nocookie.com/embed/" + id + "?rel=0&modestbranding=1&playsinline=1" +
+    (bg ? "&autoplay=1&mute=1&controls=0&loop=1&playlist=" + id : "&autoplay=1");
+}
+function iframe(id, bg, titre) {
+  return '<iframe src="' + ytSrc(id, bg) + '" title="' + titre + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
 }
 function initSlot(el) {
   const id = VIDEOS[el.dataset.v] || "";
-  if (el.classList.contains("vslot-bg")) { if (id) el.innerHTML = '<iframe src="' + ytSrc(id, true) + '" allow="autoplay" title="Vidéo d’ambiance"></iframe>'; return }
+  if (el.classList.contains("vslot-bg")) { el.innerHTML = id ? iframe(id, true, "Vidéo d’ambiance") : ""; return }
   el.innerHTML = '<button class="play" aria-label="Lire la vidéo"><span>▶</span><small>' + (id ? "Lire la vidéo" : "Ajoute l’ID dans VIDEOS (script.js)") + "</small></button>";
-  el.querySelector(".play").onclick = () => { if (!id) return; el.innerHTML = '<iframe src="' + ytSrc(id) + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Vidéo"></iframe>'; duck(true) };
+  el.querySelector(".play").onclick = () => { if (!id) return; el.innerHTML = iframe(id, false, "Vidéo"); duck(true) };
+}
+function stopVideos() {   // remet tous les lecteurs à zéro (sauf la fenêtre) et rend l’ambiance
+  document.querySelectorAll(".vslot").forEach(el => { if (el.id !== "mvid") initSlot(el) });
+  duck(false);
 }
 document.querySelectorAll(".vslot").forEach(initSlot);
 initSlot($("#bgvid"));
 
 /* ---------- Navigation : on traverse les portes ---------- */
-function plaque(n) { $("#plaque").innerHTML = ROMAINS[n] ? "Salle<b>" + ROMAINS[n] + "</b>" + TITRES[n] : n === 5 ? "Sortie" : "Hall d’accueil" }
+function plaque(n) { $("#plaque").innerHTML = ROMAINS[n] ? "Salle<b>" + ROMAINS[n] + "</b>" + TITRES[n] : n === LAST ? "Sortie" : "Hall d’accueil" }
 function go(n) {
   if (busy || n === cur || n < 0 || n >= scenes.length) return; busy = true;
+  stopVideos();
   const p = scenes[cur], s = scenes[n];
   p.className = "scene active out"; s.className = "scene active in";
   cur = n; $("#home").hidden = true; startAmbience(n); setTimeout(() => note(ACCORDS[n][2], 1.6), 600); plaque(n);
-  if (n === 5) setTimeout(() => scenes[5].classList.add("dropping"), 1500);
-  setTimeout(() => { p.className = "scene"; s.className = "scene active" + (n === 5 ? " dropping" : ""); busy = false; $("#home").hidden = cur === 0 }, 1550);
+  if (n === LAST) setTimeout(() => scenes[LAST].classList.add("dropping"), 1500);
+  setTimeout(() => { p.className = "scene"; s.className = "scene active" + (n === LAST ? " dropping" : ""); busy = false; $("#home").hidden = cur === 0 }, 1550);
 }
 document.querySelectorAll(".arrow").forEach(d => d.onclick = () => go(cur + +d.dataset.go));
 $("#home").onclick = () => go(0);
@@ -108,6 +119,7 @@ function track(i) {
   document.querySelectorAll("#s2 .proj").forEach(p => p.classList.toggle("on", p.id === "p" + (i + 1) || p.id === "t" + (i + 1)));
   $("#idle").style.display = "none"; $("#cd").classList.add("playing");
   $("#c2").innerHTML = '<b class="serif">' + PISTES[i] + "</b>Le disque tourne : la piste en haut est lancée."; noise(.35, .18, 5000);
+  document.querySelectorAll("#s2 .vslot").forEach(initSlot); duck(false);   // change de piste = on repart d’un lecteur neuf
 }
 cdw.addEventListener("pointerdown", e => { drag = true; moved = false; a0 = ang; st0 = pAng(e); cdw.style.transition = "none"; cdw.setPointerCapture(e.pointerId) });
 cdw.addEventListener("pointermove", e => {
@@ -123,25 +135,14 @@ function lacher() {
 cdw.addEventListener("pointerup", lacher); cdw.addEventListener("pointercancel", lacher);
 cdw.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); a0 = ang; moved = false; drag = true; lacher() } });
 
-/* ---------- Salle II : le curseur (print → digital) ---------- */
-$("#tl").oninput = e => { $("#trio").dataset.step = e.target.value; note(330 + e.target.value * 110, .5) };
+/* ---------- Salle II : le curseur (storyboard → print → digital) ---------- */
+$("#tl").oninput = e => {
+  $("#trio").dataset.step = e.target.value;
+  document.querySelectorAll("#trio .vslot").forEach(initSlot); duck(false);   // coupe les vidéos en changeant d’étape
+  note(330 + e.target.value * 110, .5);
+};
 
-/* ---------- Salle III : les éléments quittent la page ---------- */
-const ph = $("#photo"); let first = true;
-function unlock() { // l’animation reste débloquée, les éléments bleus restent dans le décor
-  ph.classList.add("hot");
-  if (first) { first = false; noise(.8, .22, 3500); note(440, 1.2); const id = VIDEOS.s4;
-    if (id) $(".pic").insertAdjacentHTML("beforeend", '<iframe class="pv" src="' + ytSrc(id, true) + '" allow="autoplay" title="Animation"></iframe>') }
-}
-ph.addEventListener("pointerenter", unlock); ph.addEventListener("focus", unlock);
-ph.addEventListener("pointermove", e => {
-  const r = ph.getBoundingClientRect();
-  ph.style.setProperty("--px", ((e.clientX - r.left) / r.width - .5) * 60 + "px");
-  ph.style.setProperty("--py", ((e.clientY - r.top) / r.height - .5) * 60 + "px");
-});
-
-
-/* ---------- Salle IV : écran, deux cartes, fenêtre ---------- */
+/* ---------- Salle III : écran, deux cartes, fenêtre ---------- */
 const st = $("#stage5");
 st.addEventListener("click", e => { if (!e.target.closest(".choice")) st.classList.toggle("on") });
 document.querySelectorAll(".choice").forEach(b => b.onclick = () => {
