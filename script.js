@@ -3,7 +3,7 @@
    ===================================================================== */
 // 1) Vidéos YouTube : colle l’identifiant (la fin du lien youtube.com/watch?v=IDENTIFIANT ; pour un Short : youtube.com/shorts/IDENTIFIANT)
 const VIDEOS = {
-  p1: "projet/TP3_TALIGOTL", p2: "",                 // Salle I : piste 1 et piste 2
+  p1: "PivFmRUWXqk", p2: "",                 // Salle I : piste 1 et piste 2
   s3a: "", s3b: "", s3c: "",      // Salle II : les 3 animations
   s4: "",                         // Salle III : photomontage complet
   bg5: "",                        // Salle IV : vidéo muette derrière l’écran
